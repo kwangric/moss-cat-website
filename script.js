@@ -1,27 +1,35 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches
+/* Navigation menu */
 
-    if (prefersReducedMotion) return
+const menuToggle = document.querySelector(".mc-menu-toggle")
+const menu = document.querySelector(".mc-menu")
 
-    function createBloom(clientX, clientY) {
-        const bloom = document.createElement("span")
-        bloom.className = "mc-bloom"
-
-        bloom.style.left = clientX + "px"
-        bloom.style.top = clientY + "px"
-
-        document.body.appendChild(bloom)
-
-        setTimeout(() => {
-            bloom.remove()
-        }, 2000)
+if (menuToggle && menu) {
+    function setMenu(open) {
+        menuToggle.setAttribute("aria-expanded", String(open))
+        menu.hidden = !open
     }
 
-    document.addEventListener("pointerdown", (event) => {
-        if (event.button !== 0) return
-
-        createBloom(event.clientX, event.clientY)
+    menuToggle.addEventListener("click", () => {
+        setMenu(menu.hidden)
     })
-})
+
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".mc-header")) {
+            setMenu(false)
+        }
+    })
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menu.hidden) {
+            setMenu(false)
+            menuToggle.focus()
+        }
+    })
+
+    menu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+            setMenu(false)
+            menuToggle.focus()
+        }
+    })
+}
