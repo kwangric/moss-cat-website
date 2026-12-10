@@ -42,6 +42,7 @@ button:focus-visible {
 
 ::selection {
     background: var(--mc-lavender);
+    color: var(--mc-cream);
 }
 
 .mc-page {
