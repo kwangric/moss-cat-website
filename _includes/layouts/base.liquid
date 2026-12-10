@@ -41,10 +41,10 @@
 <body class="{% if page.url == '/' %}mc-home{% endif %}">
 
     <header class="mc-header">
-        <a href="/" class="mc-header-logo">
+        <a href="/" class="mc-header-logo mc-reveal">
             <img src="/assets/images/logo.webp" alt="Moss Cat home">
         </a>
-        <button class="mc-menu-toggle"
+        <button class="mc-menu-toggle mc-reveal"
                 type="button"
                 aria-expanded="false"
                 aria-controls="mc-menu">
@@ -67,17 +67,17 @@
     <footer class="mc-section mc-footer">
         <div class="mc-section-content mc-footer-content">
 
-            <nav class="mc-footer-nav" aria-label="Footer navigation">
+            <nav class="mc-footer-nav mc-reveal" aria-label="Footer navigation">
                 {% for item in navigation %}
                     <a href="{{ item.url }}">{{ item.label }}</a>
                 {% endfor %}
             </nav>
-            <div class="mc-footer-brand">
+            <div class="mc-footer-brand mc-reveal">
                 {% render "components/mc-logo.liquid",
                     logo_class: "mc-footer-logo" %}
                 <span>moss cat</span>
             </div>
-            <div class="mc-footer-contact">
+            <div class="mc-footer-contact mc-reveal">
                 <a href="mailto:{{ site.email }}">
                     {{ site.email }}
                 </a>

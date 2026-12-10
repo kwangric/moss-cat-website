@@ -186,6 +186,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
+    --mc-reveal-delay: 150ms;
 }
 
 .mc-title {
@@ -213,6 +214,7 @@ button:focus-visible {
     position: absolute;
     bottom: 15%;
     font-size: clamp(1rem, 2vw, 1.75rem);
+    --mc-reveal-delay: 350ms;
 }
 
 .mc-hero-content::after {
@@ -436,6 +438,40 @@ button:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
+    }
+
+    .mc-reveal-ready .mc-reveal {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    .mc-reveal-ready .mc-reveal.mc-visible {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+            opacity 0.9s ease,
+            transform 0.9s ease;
+        transition-delay: var(--mc-reveal-delay, 0ms);
+    }
+
+    .mc-reveal-ready .mc-hero-content.mc-reveal {
+        opacity: 1;
+        transform: none;
+        border-color: transparent;
+    }
+
+    .mc-reveal-ready .mc-hero-content.mc-reveal::after {
+        opacity: 0;
+    }
+
+    .mc-reveal-ready .mc-hero-content.mc-visible {
+        border-color: rgba(163, 167, 191, 0.2);
+        transition: border-color 1.2s ease;
+    }
+
+    .mc-reveal-ready .mc-hero-content.mc-visible::after {
+        opacity: 1;
+        transition: opacity 1.2s ease;
     }
 }
 
