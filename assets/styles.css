@@ -7,6 +7,17 @@
 
     --mc-font-heading: "MedievalSharp", serif;
     --mc-font-body: "Manrope", sans-serif;
+
+    --mc-line-light: color-mix(
+        in srgb, var(--mc-lavender) 40%, transparent
+    );
+    --mc-line-cream: color-mix(
+        in srgb, var(--mc-cream) 30%, transparent
+    );
+
+    --mc-reveal-distance: 24px;
+    --mc-reveal-duration: 900ms;
+    --mc-line-duration: 1200ms;
 }
 
 * {
@@ -37,7 +48,7 @@ h1, h2, h3 {
 
 a:focus-visible,
 button:focus-visible {
-    outline: 2px solid var(--mc-olive-dark);
+    outline: 2px solid var(--mc-purple);
     outline-offset: 4px;
 }
 
@@ -133,7 +144,7 @@ button:focus-visible {
     min-width: 180px;
     background: var(--mc-cream);
     padding: 1.5rem 2rem;
-    border: 1px dashed var(--mc-lavender);
+    border: 2px dashed var(--mc-lavender);
 }
 
 .mc-menu[hidden] {
@@ -156,8 +167,6 @@ button:focus-visible {
 /* Hero */
 
 .mc-hero {
-    background: var(--mc-cream);
-    color: var(--mc-lavender);
     text-align: center;
     position: relative;
     min-height: 100lvh;
@@ -166,20 +175,14 @@ button:focus-visible {
 
 .mc-hero-content {
     position: relative;
-    max-width: 1200px;
     width: 80%;
     min-height: 75svh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-left: 2px dashed color-mix(
-        in srgb, var(--mc-lavender) 40%, transparent
-    );
-
-    border-right: 2px dashed color-mix(
-        in srgb, var(--mc-lavender) 40%, transparent
-    );
+    border-left: 2px dashed var(--mc-line-light);
+    border-right: 2px dashed var(--mc-line-light);
 }
 
 .mc-hero-brand {
@@ -187,7 +190,6 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    --mc-reveal-delay: 150ms;
 }
 
 .mc-title {
@@ -215,7 +217,6 @@ button:focus-visible {
     position: absolute;
     bottom: 15%;
     font-size: clamp(1rem, 2vw, 1.75rem);
-    --mc-reveal-delay: 350ms;
 }
 
 .mc-hero-content::after {
@@ -223,9 +224,7 @@ button:focus-visible {
     position: absolute;
     bottom: 0;
     width: 72%;
-    border-bottom: 2px dashed color-mix(
-        in srgb, var(--mc-lavender) 40%, transparent
-    );
+    border-bottom: 2px dashed var(--mc-line-light);
 }
 
 /* About */
@@ -278,9 +277,7 @@ button:focus-visible {
     left: 50%;
     transform: translateX(-50%);
     width: 42%;
-    border-bottom: 2px dashed color-mix(
-        in srgb, var(--mc-cream) 30%, transparent
-    );
+    border-bottom: 2px dashed var(--mc-line-cream);
 }
 
 /* Footer */
@@ -288,9 +285,7 @@ button:focus-visible {
 .mc-footer {
     min-height: 45vh;
     min-height: 45dvh;
-    background: var(--mc-cream);
     color: var(--mc-gray);
-    padding: 4rem 2rem;
 }
 
 .mc-footer-content {
@@ -380,7 +375,6 @@ button:focus-visible {
     }
 
     .mc-hero-subtitle {
-        bottom: 15%;
         font-size: 1rem;
         padding: 0 1rem;
     }
@@ -397,12 +391,6 @@ button:focus-visible {
     .mc-about h2 {
         font-size: clamp(3rem, 10vw, 4.5rem);
         margin-bottom: 2rem;
-    }
-
-    .mc-about-images {
-        width: 80%;
-        margin: 0 auto;
-        gap: 1rem;
     }
 
     .mc-about::after {
@@ -426,7 +414,6 @@ button:focus-visible {
 
     .mc-footer-nav,
     .mc-footer-contact {
-        justify-self: center;
         text-align: center;
     }
 
@@ -443,17 +430,19 @@ button:focus-visible {
 
     .mc-reveal-ready .mc-reveal {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translateY(var(--mc-reveal-distance));
     }
 
     .mc-reveal-ready .mc-reveal.mc-visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
         transition:
-            opacity 0.9s ease,
-            transform 0.9s ease;
+            opacity var(--mc-reveal-duration) ease,
+            transform var(--mc-reveal-duration) ease;
         transition-delay: var(--mc-reveal-delay, 0ms);
     }
+
+    /* Decorative line reveals */
 
     .mc-reveal-ready .mc-hero-content.mc-reveal {
         opacity: 1;
@@ -466,13 +455,15 @@ button:focus-visible {
     }
 
     .mc-reveal-ready .mc-hero-content.mc-visible {
-        border-color: rgba(163, 167, 191, 0.2);
-        transition: border-color 1.2s ease;
+        border-color: var(--mc-line-light);
+        transition: border-color var(--mc-line-duration) ease;
+        transition-delay: var(--mc-reveal-delay, 0ms);
     }
 
     .mc-reveal-ready .mc-hero-content.mc-visible::after {
         opacity: 1;
-        transition: opacity 1.2s ease;
+        transition: opacity var(--mc-line-duration) ease;
+        transition-delay: var(--mc-reveal-delay, 0ms);
     }
 }
 
