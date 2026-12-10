@@ -1,0 +1,14 @@
+[
+    {
+        "label": "home",
+        "url": "/"
+    },
+    {
+        "label": "shop",
+        "url": "https://mosscatco.etsy.com"
+    },
+    {
+        "label": "about",
+        "url": "/#about"
+    }
+]

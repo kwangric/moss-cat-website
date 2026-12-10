@@ -1,55 +1,146 @@
 # Moss Cat Website
 
-A static website built using Eleventy (11ty) and deployed via GitHub Pages.  
-This repository contains all source templates, styles, and layouts that generate the public Moss Cat site.
-
-Eleventy produces static HTML files into the `_site/` directory.  
-You never edit `_site/` directly, it is automatically generated.
-
----
+The source code for [mosscat.co](https://mosscat.co), a static website built with Eleventy (11ty) and hosted on GitHub Pages.
 
 ## Overview
 
-This project uses:
-
-- Eleventy (11ty) as a static site generator  
-- Liquid and Markdown for page templates   
-- GitHub Actions for automated builds and deployments  
-- GitHub Pages to host the final site  
-
-All live site updates happen automatically when changes are pushed to the `main` branch.
-
----
+- Eleventy generates static HTML from Liquid and Markdown templates.
+- GitHub Actions builds and deploys the website when changes are pushed or merged into `main`.
+- GitHub Codespaces and VS Code provide a consistent development environment.
+- The generated `_site/` directory should never be edited directly.
 
 ## Project Structure
 
-```
+```text
 .
-├── index.liquid                # Home page (must stay in the project root)
-├── pages/                      # Additional site pages
-├── styles.css                  # Global stylesheet
-├── script.js                   # Global JavaScript
+├── .devcontainer/
+│   └── devcontainer.json       # Development container configuration
+├── .github/workflows/
+│   └── deploy.yml              # Automated deployment
+├── .vscode/
+│   ├── extensions.json         # Recommended editor extensions
+│   └── settings.json           # Workspace settings
+├── _data/
+│   ├── navigation.json         # Shared navigation links
+│   └── site.json               # Global site information
 ├── _includes/
+│   ├── components/
+│   │   └── mc-logo.liquid      # Reusable SVG logo
 │   └── layouts/
-│       └── base.liquid         # Main layout used by all pages
-├── eleventy.config.cjs         # Eleventy configuration + passthroughs
-├── .eleventyignore             # Files Eleventy should not process
-├── .gitignore                  # Files Git should not track
-└── .github/workflows/
-    └── deploy.yml              # GitHub Actions workflow for deployment
+│       └── base.liquid         # Shared page layout
+├── assets/
+│   ├── images/                 # Logos, artwork and photographs
+│   ├── script.js               # Global JavaScript
+│   └── styles.css              # Global stylesheet
+├── .editorconfig               # Consistent editor formatting
+├── .eleventyignore             # Files excluded from Eleventy processing
+├── .gitignore                  # Files excluded from Git
+├── .nvmrc                      # Node.js version
+├── CNAME                       # Custom domain
+├── eleventy.config.cjs         # Eleventy configuration
+├── favicon.ico                 # Browser icon
+├── index.liquid                # Homepage
+├── package.json                # Dependencies and npm scripts
+├── package-lock.json           # Locked dependency versions
+├── README.md                   # Project documentation
+└── robots.txt                  # Search engine crawling rules
 ```
 
-### Notes
+Additional pages can be placed in a `pages/` directory when needed. Eleventy generates the published website in `_site/`.
 
-- `index.liquid` must remain in the root folder, because it maps to `/` (the site’s homepage).
-- All other pages may live inside `pages/` as long as they define a `permalink` in their front matter.
-- `_site/` is ignored by Git and rebuilt automatically.
+## Development Setup
 
----
+### GitHub Codespaces
 
-## How the Site Is Built
+1. Open the repository on GitHub and select the branch you want to work on.
+2. Select **Code > Codespaces > Create codespace**.
+3. Allow the development container to initialize and install dependencies.
+4. Start the development server:
 
-Each page starts with front matter, e.g.:
+   ```bash
+   npm run dev
+   ```
+
+5. Open the forwarded port 8080 using the Ports panel.
+
+The development container configuration defines the Node.js environment, recommended extensions, dependency installation and preview port. Rebuild the container if its configuration changes.
+
+### Local Development with VS Code
+
+Clone the repository and open its root directory in VS Code. Install the recommended extensions when prompted.
+
+If using NVM, run:
+
+```bash
+nvm install
+nvm use
+```
+
+Otherwise, install the Node.js major version specified in `.nvmrc` manually. The intended version is Node.js 24 LTS.
+
+Install dependencies and start the server:
+
+```bash
+npm ci
+npm run dev
+```
+
+Open http://localhost:8080. Eleventy watches source files and rebuilds the website when changes are saved.
+
+Alternatively, with Docker and the VS Code Dev Containers extension installed, use **Dev Containers: Reopen in Container** to use the same container configuration as Codespaces.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+The completed website is generated in `_site/`. Run this command before merging changes into `main` to check for build errors.
+
+## Editing the Website
+
+| File or directory | Purpose |
+| --- | --- |
+| `index.liquid` | Homepage content and sections |
+| `_includes/layouts/base.liquid` | Shared header, footer, metadata and layout |
+| `_includes/components/mc-logo.liquid` | Shared SVG logo markup |
+| `_data/site.json` | Site name, domain, default description and contact details |
+| `_data/navigation.json` | Links used by the header and footer |
+| `assets/styles.css` | Global styling and responsive layouts |
+| `assets/script.js` | Navigation behavior and other interactions |
+| `assets/images/` | Published image assets |
+
+Use the existing `mc-` CSS class naming convention. Keep shared styles and scripts in their existing files unless there is a practical reason to split them.
+
+### Static Assets
+
+Eleventy copies the `assets/` directory into the generated website. Use root-relative URLs when referencing assets:
+
+```html
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/script.js"></script>
+<img src="/assets/images/logo.png" alt="Moss Cat home">
+```
+
+Keep published images appropriately sized and compressed. Store reusable Liquid markup in `_includes/`, not in the public assets directory.
+
+### Shared Site Data
+
+Update `_data/site.json` to change global information such as the site name, domain, default description, email address or Instagram URL.
+
+Update `_data/navigation.json` to add, remove or reorder links in both navigation menus. Only link to pages that exist.
+
+### Reusable Logo
+
+The handwritten SVG logo is maintained in `_includes/components/mc-logo.liquid`. Render it with a CSS class appropriate to its location:
+
+```liquid
+{% render "components/mc-logo.liquid", logo_class: "mc-footer-logo" %}
+```
+
+## Creating New Pages
+
+Create a Liquid or Markdown file, for example `pages/about.liquid`, with the following front matter:
 
 ```yaml
 ---
@@ -59,129 +150,43 @@ permalink: /about/
 ---
 ```
 
-Eleventy uses this to:
+Add the page content below the front matter. Eleventy generates `_site/about/index.html`, available at `/about/`.
 
-- Apply the correct layout  
-- Set the `<title>` element dynamically  
-- Determine the output location inside `_site/`  
+The shared layout handles page titles and metadata. The homepage title is `Moss Cat`; other pages use the format `Page Title · Moss Cat`. Pages can define a `description` in their front matter to override the global default.
 
-If this file lives at `pages/about.md`, Eleventy will output:
+Preview the page locally before adding it to the shared navigation.
 
-```
-_site/about/index.html
-```
+## Deployment
 
----
+GitHub Actions automatically deploys the website to GitHub Pages when changes are pushed or merged into `main`. The workflow is defined in `.github/workflows/deploy.yml`.
 
-## Running the Site Locally
+1. Make changes on a development branch.
+2. Preview the website and run `npm run build`.
+3. Commit and push the changes to GitHub.
+4. Create a pull request targeting `main`.
+5. Review and merge when ready to publish.
+6. Check the workflow under the repository's **Actions** tab.
+7. Verify the published website at https://mosscat.co.
 
-You must have Node.js installed.
+The workflow installs Node.js and dependencies, builds Eleventy, uploads `_site/` and deploys the generated website. It can also be triggered manually; select the intended branch carefully.
 
-### 1. Install dependencies
+Before launch, check that all links and images work, test mobile layouts and review the `robots.txt` and robots meta tag settings. Search engine restrictions do not make a deployed website private.
 
-```bash
-npm install
-```
+If a deployment introduces a problem, revert the relevant changes on `main` to trigger a new deployment of the previous version.
 
-### 2. Start the Eleventy dev server
+## Maintenance
 
-```bash
-npm run dev
-```
+- Commit `package-lock.json` alongside dependency changes. Use `npm ci` for repeatable installations.
+- Keep the Node.js major version consistent across `.nvmrc`, `package.json`, the development container and the deployment workflow. Configure GitHub Actions to read `.nvmrc` with `node-version-file`.
+- Update the Node.js version when intentionally moving to a newer supported release, not for every patch release.
+- Keep project-specific editor settings in `.vscode/` and formatting rules in `.editorconfig`.
+- Keep `node_modules/` and `_site/` out of Git.
+- Ensure README and other development-only files are excluded from the generated website.
 
-This will:
+## Contact and Documentation
 
-- Build the site  
-- Start a local server  
-- Watch for changes and rebuild automatically  
-- (In Codespaces) open a forwarded port in your browser  
+For questions about contributing to the website, contact Richard.
 
-### 3. Manual build (optional)
-
-```bash
-npm run build
-```
-
-This generates the full static site into `_site/`.
-
----
-
-## Deployment (GitHub Pages)
-
-Deployment is fully automated using GitHub Actions.
-
-Whenever you push to `main`:
-
-1. Node is installed  
-2. Dependencies are installed  
-3. Eleventy builds the site (`npm run build`)  
-4. `_site/` is uploaded as a Pages artifact  
-5. GitHub Pages publishes it live  
-
-The workflow file is located at:
-
-```
-.github/workflows/deploy.yml
-```
-
-No manual deployment steps are required.
-
----
-
-## Editing the Site
-
-You edit only the source files:
-
-- Page content → `pages/` and `index.liquid`  
-- Layout → `_includes/layouts/base.liquid`  
-- Styles → `styles.css`  
-- JavaScript → `script.js`  
-
-You never edit `_site/`, it is generated every time and it not pushed to the live site.
-
----
-
-## Creating New Pages
-
-1. Create a new file in the `pages/` directory:  
-   `pages/yourpage.md` or `pages/yourpage.liquid`
-
-2. Add front matter:
-
-```yaml
----
-layout: layouts/base.liquid
-title: "New Page"
-permalink: /new-page/
----
-```
-
-3. Add your content below the front matter.
-
-4. Preview with:
-
-```bash
-npm run dev
-```
-
-5. Commit and push. Deployment runs automatically.
-
----
-
-## Additional Notes
-
-- Deployment logs can be viewed under **GitHub → Actions**  
-- If styles or scripts appear missing, ensure paths in `base.liquid` use root-relative URLs, e.g.:  
-  ```html
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/script.js"></script>
-  ```
-- The layout handles the dynamic `<title>` so the homepage reads `Moss Cat`, and other pages display `"Page Title · Moss Cat"`.
-
----
-
-## Contact
-
-For questions or help contributing to the site, reach out to Richard or review the Eleventy documentation:
-
-https://www.11ty.dev/docs/
+- [Eleventy documentation](https://www.11ty.dev/docs/)
+- [GitHub Codespaces documentation](https://docs.github.com/en/codespaces)
+- [GitHub Pages documentation](https://docs.github.com/en/pages)
