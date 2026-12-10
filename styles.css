@@ -158,6 +158,7 @@ button:focus-visible {
     color: var(--mc-lavender);
     text-align: center;
     position: relative;
+    min-height: 100lvh;
     padding: 10dvh 2rem;
 }
 
@@ -165,7 +166,7 @@ button:focus-visible {
     position: relative;
     max-width: 1200px;
     width: 80%;
-    min-height: 75dvh;
+    min-height: 75svh;
     display: flex;
     flex-direction: column;
     align-items: center;
